@@ -27,21 +27,21 @@ if (fs.existsSync("orders-encrypted.json")) {
   }
 }
 
+const orders = normalizeOrders(items);
+const previousOrders = Array.isArray(previous.orders) ? previous.orders : [];
+const dataChanged = JSON.stringify(orders) !== JSON.stringify(previousOrders);
+
+if (!dataChanged && previous.updatedAt) {
+  console.log("No order changes.");
+  process.exit(0);
+}
+
 const payload = {
   updatedAt: new Date().toISOString(),
   manageUrl: previous.manageUrl || "",
-  orders: normalizeOrders(items),
+  orders,
 };
 
 const encrypted = encryptData(payload, passphrase);
-const next = JSON.stringify(encrypted, null, 2) + "\n";
-const current = fs.existsSync("orders-encrypted.json")
-  ? fs.readFileSync("orders-encrypted.json", "utf8")
-  : "";
-
-if (current !== next) {
-  writeJson("orders-encrypted.json", encrypted);
-  console.log(`Synced ${payload.orders.length} order(s).`);
-} else {
-  console.log("No order changes.");
-}
+writeJson("orders-encrypted.json", encrypted);
+console.log(`Synced ${orders.length} order(s).`);
