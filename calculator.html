@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор стоимости сайта — xxzraus Studio</title>
+  <meta name="description" content="Онлайн-калькулятор проекта: выберите формат, тематику, дизайн, объём и функции — получите ориентир по цене и сроку. Отправьте бриф в Telegram.">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Калькулятор проекта — xxzraus Studio">
+  <meta property="og:description" content="Соберите смету за минуту: формат, тематика, дизайн, детали. Ориентир по цене и сроку.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="calculator">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="xxzraus Studio — на главную">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        <span class="brand-word">XXZRAUS<small>studio</small></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="projects.html" data-nav="projects">Проекты</a>
+        <a href="services.html" data-nav="services">Услуги</a>
+        <a href="calculator.html" data-nav="calculator">Калькулятор</a>
+        <a href="contacts.html" data-nav="contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--gold header-tg" href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">Написать <span class="arr">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Мобильная навигация">
+      <a href="projects.html"><span>01</span> Проекты</a>
+      <a href="services.html"><span>02</span> Услуги</a>
+      <a href="calculator.html"><span>03</span> Калькулятор</a>
+      <a href="contacts.html"><span>04</span> Контакты</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <p>Новосибирск · UTC+7<br>Открыт к проектам</p>
+      <a href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">@getmoneyfuckfame0</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero calc-page-hero" data-watermark="ESTIMATE">
+      <div class="wrap page-hero-inner">
+        <div class="kicker">Калькулятор · 2026</div>
+        <h1>Соберите смету <em>за минуту.</em></h1>
+        <div class="page-hero-sub">
+          <p>Выберите формат, тематику и детали. Калькулятор покажет ориентир по цене и сроку — без звонков и «менеджер свяжется с вами».</p>
+          <div class="page-hero-meta">
+            <div>Шагов<strong>3</strong></div>
+            <div>Точность<strong>ориентир</strong></div>
+            <div>Связь<strong>Telegram</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap calc-shell" data-calculator>
+      <section class="calc-panel" aria-label="Параметры проекта">
+        <div class="calc-panel-head">
+          <div class="calc-steps" aria-label="Шаги калькулятора">
+            <button class="calc-step-btn is-active" type="button" data-step-target="1" aria-current="step">
+              <i>1</i><span>Формат</span>
+            </button>
+            <span class="calc-step-sep" aria-hidden="true"></span>
+            <button class="calc-step-btn" type="button" data-step-target="2">
+              <i>2</i><span>Стиль</span>
+            </button>
+            <span class="calc-step-sep" aria-hidden="true"></span>
+            <button class="calc-step-btn" type="button" data-step-target="3">
+              <i>3</i><span>Детали</span>
+            </button>
+          </div>
+          <div class="calc-live" aria-live="polite">
+            <span>Итого</span>
+            <strong id="calc-live-total">10 800 ₽</strong>
+          </div>
+        </div>
+
+        <section class="calc-step is-active" data-step="1">
+          <div class="step-head">
+            <h2>Что <em>собираем?</em></h2>
+            <span>Шаг 1 из 3</span>
+          </div>
+          <p class="step-desc">Начните с формата. Если не уверены — выберите ближайший вариант, на следующем шаге всё можно уточнить.</p>
+          <div class="choice-grid" id="type-choices"></div>
+        </section>
+
+        <section class="calc-step" data-step="2">
+          <div class="step-head">
+            <h2>Под <em>какой бренд?</em></h2>
+            <span>Шаг 2 из 3</span>
+          </div>
+          <p class="step-desc">Тематика помогает точнее подобрать визуальный язык и структуру. Дизайн-уровень влияет на глубину проработки.</p>
+
+          <div class="field-label"><span>Тематика проекта</span><span>Выберите одну</span></div>
+          <div class="chip-grid" id="niche-choices"></div>
+
+          <div class="custom-niche" id="custom-niche-wrap" hidden>
+            <div class="field-label"><span>Своя тематика</span><span>Коротко</span></div>
+            <input class="text-input" id="custom-niche" type="text" maxlength="60" placeholder="Например: студия звукозаписи">
+          </div>
+
+          <div class="field-label"><span>Уровень дизайна</span><span>Влияет на цену</span></div>
+          <div class="choice-grid choice-grid--3" id="design-choices"></div>
+        </section>
+
+        <section class="calc-step" data-step="3">
+          <div class="step-head">
+            <h2>Последние <em>детали.</em></h2>
+            <span>Шаг 3 из 3</span>
+          </div>
+          <p class="step-desc">Объём, функции и срок. SEO-база и две недели поддержки — бесплатно. Если чего-то нет в списке — напишите об этом в комментарии ниже.</p>
+
+          <div class="field-label"><span>Объём</span><span id="volume-unit-label">Страницы</span></div>
+          <div class="segmented" id="volume-choices"></div>
+
+          <div class="field-label"><span>Дополнительно</span><span>Можно выбрать несколько · 2 бесплатно</span></div>
+          <div class="feature-grid" id="feature-choices"></div>
+
+          <div class="field-label"><span>Срок</span><span>Влияет на цену</span></div>
+          <div class="urgency-row" id="urgency-choices"></div>
+        </section>
+
+        <div class="calc-nav">
+          <button class="btn btn--text" type="button" id="calc-back" style="visibility:hidden">← Назад</button>
+          <div class="calc-nav-right">
+            <button class="calc-reset" type="button" id="calc-reset">Сбросить</button>
+            <button class="btn btn--gold" type="button" id="calc-next">Далее <span class="arr">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="calc-summary" aria-label="Предварительная смета">
+        <div class="summary-head">
+          <span>Предварительная смета</span>
+          <i>● live</i>
+        </div>
+        <div class="summary-price" id="summary-price" aria-live="polite">10 800 ₽ <small>ориентир</small></div>
+        <div class="summary-term" id="summary-term"><b>~10 дней</b> · финальный срок — после обсуждения ТЗ</div>
+        <div class="summary-term" id="summary-fields-info">Лендинг · Салоны и красота · ~10 дней</div>
+
+        <div class="summary-list" id="summary-list"></div>
+
+        <div class="summary-fields">
+          <label class="summary-field">
+            <span>Как вас зовут</span>
+            <input id="brief-name" type="text" name="name" placeholder="Имя или название компании" autocomplete="name" maxlength="80">
+          </label>
+          <label class="summary-field">
+            <span>Комментарий</span>
+            <textarea id="brief-comment" name="comment" placeholder="Пара слов о задаче, сроке или референсах" maxlength="500"></textarea>
+          </label>
+        </div>
+
+        <div class="summary-actions">
+          <a class="btn btn--gold btn--wide" id="tg-send" href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">Отправить бриф <span class="arr">↗</span></a>
+          <a class="btn btn--ghost btn--wide" id="order-site" href="order.html">Оставить заявку на сайте</a>
+          <button class="btn btn--ghost btn--wide" type="button" id="copy-brief">Скопировать бриф</button>
+          <button class="btn btn--text" type="button" id="download-brief" style="justify-self:center">Скачать .txt</button>
+        </div>
+
+        <p class="summary-note">Кнопка открывает чат Telegram и копирует бриф — вставьте его, если текст не подставился. Это ориентир, а не публичная оферта.</p>
+      </aside>
+    </div>
+
+    <noscript>
+      <div class="wrap" style="padding:0 0 60px">
+        <p class="lead">Для расчёта включите JavaScript. Или напишите в <a href="https://t.me/getmoneyfuckfame0" style="color:var(--gold-2)">Telegram</a> — посчитаю вручную.</p>
+      </div>
+    </noscript>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">После калькулятора</div>
+            <h2 class="section-title">Что будет <em>дальше.</em></h2>
+          </div>
+          <div class="section-side">
+            <p>Калькулятор — только ориентир. Финальную смету собираю после короткого брифа: так не приходится закладывать «на всякий случай».</p>
+          </div>
+        </div>
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <span>01</span>
+            <h3>Бриф</h3>
+            <p>Смотрим задачу, референсы и срок. Задаю вопросы.</p>
+          </div>
+          <div class="process-step">
+            <span>02</span>
+            <h3>Смета</h3>
+            <p>Фиксирую объём, цену и этапы. Без скрытых доплат.</p>
+          </div>
+          <div class="process-step">
+            <span>03</span>
+            <h3>Старт</h3>
+            <p>Предоплата 50% — и я начинаю. Показываю прогресс.</p>
+          </div>
+          <div class="process-step">
+            <span>04</span>
+            <h3>Сдача</h3>
+            <p>Проверяем на телефоне и ПК, передаю доступы.</p>
+          </div>
+          <div class="process-step">
+            <span>05</span>
+            <h3>Поддержка</h3>
+            <p>Две недели бесплатных правок по багам после запуска.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band">
+      <div class="wrap contact-band-inner">
+        <div>
+          <div class="kicker">Есть вопрос?</div>
+          <h2>Не хотите <em>считать?</em></h2>
+          <p>Напишите в Telegram — обсудим задачу и я назову вилку по цене без калькулятора.</p>
+        </div>
+        <div class="contact-band-actions">
+          <a class="btn btn--gold" href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">Написать в Telegram <span class="arr">↗</span></a>
+          <a class="btn btn--ghost" href="contacts.html">Все контакты</a>
+          <span class="handle"><b>@getmoneyfuckfame0</b></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="xxzraus Studio — на главную">
+            <span class="brand-mark" aria-hidden="true">X</span>
+            <span class="brand-word">XXZRAUS<small>studio</small></span>
+          </a>
+          <p>Сайты, приложения, Telegram-боты и игры. Дизайн и код под задачу, без посредников.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <a href="index.html">Главная</a>
+          <a href="projects.html">Проекты</a>
+          <a href="services.html">Услуги</a>
+          <a href="calculator.html">Калькулятор</a>
+        </div>
+        <div class="footer-col">
+          <h4>Направления</h4>
+          <a href="services.html#sites">Сайты</a>
+          <a href="services.html#apps">Приложения</a>
+          <a href="services.html#bots">Telegram-боты</a>
+          <a href="services.html#games">Игры</a>
+        </div>
+        <div class="footer-col">
+          <h4>Связь</h4>
+          <a class="tg-link" href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">@getmoneyfuckfame0</a>
+          <a href="contacts.html">Написать</a>
+          <a href="admin.html">Заявки</a>
+          <span>Новосибирск · UTC+7</span>
+          <span>10:00–22:00</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> xxzraus Studio. Сделано с вниманием к деталям.</span>
+        <span>Портфолио · <span data-year>2026</span></span>
+        <a href="#main">Наверх ↑</a>
+      </div>
+      <div class="footer-word" aria-hidden="true">XXZRAUS</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/calculator.js"></script>
+</body>
+</html>

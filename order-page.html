@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка на проект — xxzraus Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808; --surface: #101011; --ink: #f2ede3; --dim: #c3bcaf; --muted: #8c877e;
+    --line: rgba(242,237,227,.13); --gold: #c9a86a; --gold2: #e3c98f; --green: #9fc7a6;
+    --display: "Prata", Georgia, serif; --sans: "Golos Text", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0; background: radial-gradient(60% 55% at 82% 20%, rgba(201,168,106,.12), transparent 70%), var(--bg);
+    color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+  header { border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; }
+  .brand { display: flex; align-items: center; gap: 13px; font-size: 15px; font-weight: 700; letter-spacing: .24em; }
+  .mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(201,168,106,.55); color: var(--gold2); font-family: var(--display); font-size: 22px; }
+  .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; }
+  .back { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+  .back:hover { color: var(--gold2); }
+  main { padding: clamp(46px, 7vw, 86px) 0 70px; }
+  .layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(32px, 6vw, 74px); align-items: start; }
+  .kicker { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+  .kicker::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+  h1 { margin: 22px 0 0; font-family: var(--display); font-size: clamp(46px, 6vw, 82px); font-weight: 400; line-height: .94; letter-spacing: -.04em; }
+  h1 em { display: block; color: var(--gold2); font-style: normal; }
+  .intro { max-width: 380px; margin-top: 24px; color: var(--dim); font-size: 15px; line-height: 1.75; }
+  .side { margin-top: 38px; border-top: 1px solid var(--line); }
+  .side div { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .side b { color: var(--ink); font-weight: 500; }
+  .form-card { padding: clamp(24px, 4vw, 40px); border: 1px solid rgba(201,168,106,.3); background: linear-gradient(155deg, #151411, #0b0b0b); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .form-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .form-head span:first-child { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .form-head span:last-child { color: var(--gold2); font-family: var(--display); font-size: 18px; }
+  .field { display: grid; gap: 7px; margin-top: 18px; }
+  .field label { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line);
+    border-radius: 2px; background: rgba(0,0,0,.26); color: var(--ink); font: 15px/1.5 var(--sans);
+    outline: none; transition: border-color .2s;
+  }
+  .field textarea { min-height: 128px; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: #66625b; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(201,168,106,.65); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hint { color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .submit { width: 100%; min-height: 52px; margin-top: 22px; border: 1px solid var(--gold); border-radius: 2px; background: var(--gold); color: #0a0a0a; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .2s, transform .2s; }
+  .submit:hover { background: var(--gold2); transform: translateY(-1px); }
+  .submit[disabled] { opacity: .55; cursor: wait; }
+  .status { display: none; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .status.is-visible { display: block; }
+  .status.is-error { border-color: rgba(209,107,90,.45); color: #e0a094; }
+  .form-note { margin-top: 15px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+  .form-note a { color: var(--gold2); border-bottom: 1px solid rgba(201,168,106,.35); }
+  .success { display: none; padding: 30px 0 8px; text-align: center; }
+  .success.is-visible { display: block; }
+  .success .ok { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 20px; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font-size: 24px; }
+  .success h2 { margin: 0; font-family: var(--display); font-size: 34px; font-weight: 400; line-height: 1.05; }
+  .success p { max-width: 360px; margin: 14px auto 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .success .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 22px; padding: 0 20px; border: 1px solid var(--gold); color: #0a0a0a; background: var(--gold); font: 700 11px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 11px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  .foot a:hover { color: var(--gold2); }
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; gap: 34px; }
+    .intro { max-width: 560px; }
+    .side { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 28px); }
+    .head { min-height: 68px; }
+    .brand { font-size: 12px; }
+    .mark { width: 32px; height: 32px; font-size: 19px; }
+    .back { font-size: 9px; }
+    body { font-size: 17px; }
+    h1 { font-size: 46px; }
+    .row { grid-template-columns: 1fr; }
+    .form-card { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="https://xxzraus.github.io/xxzraus-studio/" aria-label="xxzraus Studio">
+        <span class="mark" aria-hidden="true">X</span>
+        <span>XXZRAUS<small>studio</small></span>
+      </a>
+      <a class="back" href="https://xxzraus.github.io/xxzraus-studio/">← На главную</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap layout">
+      <section>
+        <div class="kicker">Заявка · 2026</div>
+        <h1>Расскажите<br><em>о проекте.</em></h1>
+        <p class="intro">Заполните форму — заявка сразу попадёт в мою админку. Дублировать её в Telegram не обязательно, но можно: так удобнее обсуждать детали.</p>
+        <div class="side">
+          <div><b>Ответ</b> — обычно до часа, 10:00–22:00</div>
+          <div><b>Формат</b> — удалённо, по всей России</div>
+          <div><b>Связь</b> — Telegram <a href="https://t.me/getmoneyfuckfame0" style="color:var(--gold2)">@getmoneyfuckfame0</a></div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="form-head"><span>Бриф на проект</span><span>01 / 01</span></div>
+        <form id="order-form" novalidate>
+          <input type="text" name="company_website" id="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+          <div class="field">
+            <label for="name">Как вас зовут *</label>
+            <input id="name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Имя или название компании">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="contact">Telegram / телефон *</label>
+              <input id="contact" name="contact" type="text" maxlength="120" placeholder="@username или +7…">
+            </div>
+            <div class="field">
+              <label for="budget">Бюджет</label>
+              <input id="budget" name="budget" type="text" maxlength="60" placeholder="Например, 5–10 тыс. ₽">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="type">Что нужно</label>
+              <select id="type" name="type">
+                <option value="Лендинг">Лендинг</option>
+                <option value="Многостраничный сайт">Многостраничный сайт</option>
+                <option value="Интернет-магазин">Интернет-магазин</option>
+                <option value="Веб-приложение">Веб-приложение</option>
+                <option value="Telegram-бот">Telegram-бот</option>
+                <option value="Сайт-приглашение">Сайт-приглашение</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deadline">Срок</label>
+              <input id="deadline" name="deadline" type="text" maxlength="80" placeholder="Когда нужно">
+            </div>
+          </div>
+          <div class="field">
+            <label for="brief">Что нужно сделать</label>
+            <textarea id="brief" name="brief" maxlength="2000" placeholder="Пара слов о задаче, тематике и референсах"></textarea>
+          </div>
+          <p class="hint">Если пришли из калькулятора, расчёт уже подставлен в поле выше — можно дополнить.</p>
+          <button class="submit" type="submit" id="submit">Отправить заявку</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <p class="form-note">Заявка сохраняется на BrewPage и доступна автору. Без спама и рассылок. Срочно? <a href="https://t.me/getmoneyfuckfame0">Напишите в Telegram</a>.</p>
+        </form>
+
+        <div class="success" id="success" role="status">
+          <div class="ok" aria-hidden="true">✓</div>
+          <h2>Заявка<br>сохранена.</h2>
+          <p>Я увижу её в админке и отвечу в Telegram. Если вопрос срочный — напишите сразу, чтобы не ждать.</p>
+          <a class="btn" href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 xxzraus Studio · заявка</span>
+      <span><a href="https://xxzraus.github.io/xxzraus-studio/">Главная</a> &nbsp;·&nbsp; <a href="https://t.me/getmoneyfuckfame0">Telegram</a></span>
+    </div>
+  </footer>
+
+  <script src="https://brewpage.app/js/state.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const params = new URLSearchParams(location.search);
+      const form = document.getElementById("order-form");
+      const status = document.getElementById("status");
+      const success = document.getElementById("success");
+      const submit = document.getElementById("submit");
+      const nameInput = document.getElementById("name");
+      const contactInput = document.getElementById("contact");
+      const briefInput = document.getElementById("brief");
+      const typeInput = document.getElementById("type");
+      const budgetInput = document.getElementById("budget");
+      const deadlineInput = document.getElementById("deadline");
+      const honey = document.getElementById("company_website");
+
+      const passedBrief = params.get("brief");
+      const passedName = params.get("name");
+      const passedType = params.get("type");
+      if (passedBrief) briefInput.value = passedBrief.slice(0, 2000);
+      if (passedName) nameInput.value = passedName.slice(0, 80);
+      if (passedType && Array.from(typeInput.options).some((o) => o.value === passedType)) {
+        typeInput.value = passedType;
+      }
+
+      function showStatus(message, error) {
+        status.textContent = message;
+        status.classList.add("is-visible");
+        status.classList.toggle("is-error", Boolean(error));
+      }
+
+      async function start() {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (honey.value) return;
+          const name = nameInput.value.trim();
+          const contact = contactInput.value.trim();
+          if (!name || !contact) {
+            showStatus("Заполните имя и контакт — иначе я не смогу ответить.", true);
+            (!name ? nameInput : contactInput).focus();
+            return;
+          }
+
+          submit.disabled = true;
+          submit.textContent = "Отправляю…";
+          status.classList.remove("is-visible");
+
+          try {
+            const s = await bp.state();
+            if (!s) {
+              throw new Error("Сохранение сейчас недоступно. Напишите в Telegram — я прочитаю сразу.");
+            }
+            const col = s.col("orders");
+            await col.add({
+              name,
+              contact,
+              type: typeInput.value,
+              budget: budgetInput.value.trim(),
+              deadline: deadlineInput.value.trim(),
+              brief: briefInput.value.trim(),
+              source: "site",
+              clientTime: new Date().toISOString(),
+            });
+            form.style.display = "none";
+            success.classList.add("is-visible");
+          } catch (error) {
+            showStatus(error && error.message ? error.message : "Не получилось сохранить заявку. Напишите в Telegram.", true);
+            submit.disabled = false;
+            submit.textContent = "Попробовать снова";
+          }
+        });
+      }
+
+      if (!window.bp || typeof bp.state !== "function") {
+        showStatus("Сохранение сейчас недоступно. Напишите в Telegram — я прочитаю сразу.", true);
+        return;
+      }
+      start();
+    })();
+  </script>
+</body>
+</html>

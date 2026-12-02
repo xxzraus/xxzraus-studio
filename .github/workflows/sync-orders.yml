@@ -1,0 +1,43 @@
+name: Sync orders
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orders-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Pull orders from BrewPage
+        env:
+          BP_OWNER_TOKEN: ${{ secrets.BP_OWNER_TOKEN }}
+          ADMIN_PASSPHRASE: ${{ secrets.ADMIN_PASSPHRASE }}
+        run: node scripts/sync-orders.mjs
+
+      - name: Commit encrypted snapshot
+        run: |
+          git config user.name "xxzraus Studio"
+          git config user.email "actions@users.noreply.github.com"
+          git add orders-encrypted.json
+          if git diff --cached --quiet; then
+            echo "No new orders."
+          else
+            git commit -m "Sync orders"
+            git push
+          fi
