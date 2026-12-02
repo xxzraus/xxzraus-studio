@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка на проект — xxzraus Studio</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contacts">
+  <header class="site-header is-scrolled">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="xxzraus Studio — на главную">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        <span class="brand-word">XXZRAUS<small>studio</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--ghost header-tg" href="index.html">На сайт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="notfound">
+      <div class="wrap">
+        <div class="notfound-code" aria-hidden="true">→</div>
+        <h1>Открываю <em>форму заявки.</em></h1>
+        <p>Секунду — перенаправляю на защищённую форму. Если переход не случился, откройте её вручную.</p>
+        <div class="notfound-actions">
+          <a class="btn btn--gold" id="order-fallback" href="https://t.me/getmoneyfuckfame0" target="_blank" rel="noopener noreferrer">Открыть форму <span class="arr">↗</span></a>
+          <a class="btn btn--ghost" href="contacts.html">Написать в Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const fallback = document.getElementById("order-fallback");
+      const query = location.search || "";
+      fetch("orders-config.json", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error("config");
+          return response.json();
+        })
+        .then((config) => {
+          if (!config || !config.link) throw new Error("link");
+          fallback.href = config.link + query;
+          location.replace(config.link + query);
+        })
+        .catch(() => {
+          fallback.href = "https://t.me/getmoneyfuckfame0";
+          fallback.textContent = "Написать в Telegram";
+          const note = document.querySelector(".notfound p");
+          if (note) note.textContent = "Форма временно недоступна. Напишите в Telegram — я отвечу и сохраню заявку вручную.";
+        });
+    })();
+  </script>
+</body>
+</html>

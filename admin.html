@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявки — xxzraus Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-main { min-height: 100vh; padding: calc(var(--header-h) + 48px) 0 80px; }
+    .admin-gate { max-width: 560px; margin: 8vh auto 0; padding: clamp(26px, 5vw, 46px); border: 1px solid rgba(201,168,106,.3); background: radial-gradient(80% 100% at 100% 0%, rgba(201,168,106,.12), transparent 65%), #101011; }
+    .admin-gate h1 { margin-top: 20px; font-family: var(--display); font-size: clamp(42px, 6vw, 68px); font-weight: 400; line-height: .95; letter-spacing: -.04em; }
+    .admin-gate h1 em { color: var(--gold-2); font-style: normal; }
+    .admin-gate p { margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .admin-form { display: grid; gap: 10px; margin-top: 26px; }
+    .admin-form label { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .admin-input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 2px; background: rgba(0,0,0,.26); color: var(--ink); font-size: 16px; outline: none; }
+    .admin-input:focus { border-color: var(--gold-line); }
+    .admin-error { display: none; margin-top: 4px; color: #e0a094; font-size: 12px; line-height: 1.5; }
+    .admin-error.is-visible { display: block; }
+    .admin-note { margin-top: 18px; color: var(--muted-2); font-size: 10px; line-height: 1.7; }
+    .admin-note a { color: var(--gold-2); border-bottom: 1px solid var(--gold-line); }
+    .admin-dashboard[hidden] { display: none; }
+    .admin-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .admin-top h1 { margin-top: 14px; font-family: var(--display); font-size: clamp(44px, 6vw, 78px); font-weight: 400; line-height: .92; letter-spacing: -.04em; }
+    .admin-top h1 em { color: var(--gold-2); font-style: normal; }
+    .admin-top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 26px 0; border: 1px solid var(--line); background: var(--line); }
+    .admin-stat { background: var(--bg); padding: 18px; }
+    .admin-stat span { display: block; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .admin-stat strong { display: block; margin-top: 8px; color: var(--gold-2); font-family: var(--display); font-size: 34px; font-weight: 400; line-height: 1; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .admin-search { min-width: min(100%, 340px); flex: 1; min-height: 44px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 2px; background: rgba(0,0,0,.22); color: var(--ink); font-size: 14px; }
+    .admin-search:focus { outline: none; border-color: var(--gold-line); }
+    .admin-updated { color: var(--muted); font-size: 10px; letter-spacing: .06em; }
+    .orders-list { display: grid; gap: 12px; }
+    .order-card { border: 1px solid var(--line); background: linear-gradient(145deg, #111112, #0b0b0b); padding: 20px; }
+    .order-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .order-name { font-family: var(--display); font-size: 28px; font-weight: 400; line-height: 1; }
+    .order-date { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+    .order-content { display: grid; gap: 10px; margin-top: 16px; }
+    .order-row { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 12px; }
+    .order-row b { color: var(--ink-dim); font-weight: 500; }
+    .order-brief { margin: 2px 0 0; padding: 13px 14px; border-left: 1px solid var(--gold-line); background: rgba(201,168,106,.035); color: var(--ink-dim); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .order-contact { color: var(--gold-2); }
+    .empty-orders { padding: 44px; border: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 14px; }
+    .empty-orders strong { display: block; margin-bottom: 7px; color: var(--ink); font-family: var(--display); font-size: 28px; font-weight: 400; }
+    .admin-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .admin-bottom a { color: var(--gold-2); border-bottom: 1px solid var(--gold-line); }
+    .admin-lock { color: var(--muted); background: transparent; border: 0; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .admin-lock:hover { color: var(--gold-2); }
+    .admin-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 11px 16px; border: 1px solid var(--gold-line); background: rgba(12,12,12,.96); color: var(--ink); font-size: 11px; transition: .25s; }
+    .admin-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      .admin-stats { grid-template-columns: 1fr 1fr; }
+      .admin-main { padding-top: calc(var(--header-h) + 30px); }
+      .admin-gate { margin-top: 3vh; }
+      .admin-top h1 { font-size: 46px; }
+    }
+    @media (max-width: 420px) {
+      .admin-stats { grid-template-columns: 1fr 1fr; }
+      .admin-stat strong { font-size: 28px; }
+      .order-name { font-size: 24px; }
+      .admin-gate { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body data-page="contacts">
+  <header class="site-header is-scrolled">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="xxzraus Studio — на главную">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        <span class="brand-word">XXZRAUS<small>studio</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--ghost header-tg" href="index.html">На сайт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <section class="admin-gate" id="gate">
+        <div class="kicker">Только для владельца</div>
+        <h1>Заявки <em>с сайта.</em></h1>
+        <p>Введите пароль — страница расшифрует заявки в браузере. Пароль не сохраняется и не отправляется на сервер.</p>
+        <form class="admin-form" id="unlock-form">
+          <label for="pass">Пароль администратора</label>
+          <input class="admin-input" id="pass" type="password" autocomplete="current-password" placeholder="••••••••••••" required>
+          <div class="admin-error" id="gate-error" role="alert"></div>
+          <button class="btn btn--gold btn--wide" type="submit" id="unlock-btn">Открыть заявки <span class="arr">→</span></button>
+        </form>
+        <p class="admin-note">Данные лежат в зашифрованном файле. Если пароль потерян, заявки можно открыть в <a href="https://brewpage.app/manage" target="_blank" rel="noopener noreferrer">BrewPage</a> по ссылке управления.</p>
+      </section>
+
+      <section class="admin-dashboard" id="dashboard" hidden>
+        <div class="admin-top">
+          <div>
+            <div class="kicker">Админка · xxzraus Studio</div>
+            <h1>Заявки <em>с сайта.</em></h1>
+          </div>
+          <div class="admin-top-actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="refresh">Обновить</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="export">Скачать CSV</button>
+            <button class="admin-lock" type="button" id="lock">Закрыть</button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <div class="admin-stat"><span>Всего заявок</span><strong id="stat-total">0</strong></div>
+          <div class="admin-stat"><span>Сегодня</span><strong id="stat-today">0</strong></div>
+          <div class="admin-stat"><span>С бюджетом</span><strong id="stat-budget">0</strong></div>
+          <div class="admin-stat"><span>Последняя</span><strong id="stat-last">—</strong></div>
+        </div>
+
+        <div class="admin-toolbar">
+          <input class="admin-search" id="search" type="search" placeholder="Поиск по имени, теме, контакту…" autocomplete="off">
+          <span class="admin-updated" id="updated">—</span>
+        </div>
+
+        <div class="orders-list" id="orders"></div>
+
+        <div class="admin-bottom">
+          <span>Заявки приходят с формы на BrewPage. Данные обновляются GitHub Action и хранятся зашифрованными в репозитории.</span>
+          <a id="manage-link" href="#" target="_blank" rel="noopener noreferrer">Открыть BrewPage Data ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="admin-toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const DATA_URL = "orders-encrypted.json";
+      const gate = document.getElementById("gate");
+      const dashboard = document.getElementById("dashboard");
+      const form = document.getElementById("unlock-form");
+      const passInput = document.getElementById("pass");
+      const errorBox = document.getElementById("gate-error");
+      const unlockBtn = document.getElementById("unlock-btn");
+      const searchInput = document.getElementById("search");
+      const ordersHost = document.getElementById("orders");
+      const updated = document.getElementById("updated");
+      const manageLink = document.getElementById("manage-link");
+      const toastEl = document.getElementById("toast");
+
+      let payload = null;
+      let query = "";
+
+      const b64 = (value) => {
+        const binary = atob(value);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      };
+
+      const showError = (message) => {
+        errorBox.textContent = message;
+        errorBox.classList.add("is-visible");
+      };
+
+      const clearError = () => {
+        errorBox.textContent = "";
+        errorBox.classList.remove("is-visible");
+      };
+
+      const toast = (message) => {
+        toastEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => toastEl.classList.remove("is-visible"), 3000);
+      };
+
+      async function decryptPayload(encrypted, password) {
+        if (!window.crypto || !crypto.subtle) {
+          throw new Error("Браузер не поддерживает Web Crypto. Откройте в Chrome или Edge.");
+        }
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+        const key = await crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["decrypt"]);
+        const iv = b64(encrypted.iv);
+        const tag = b64(encrypted.tag);
+        const data = b64(encrypted.data);
+        const combined = new Uint8Array(data.length + tag.length);
+        combined.set(data, 0);
+        combined.set(tag, data.length);
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv, tagLength: 128 }, key, combined);
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+
+      function formatDate(value) {
+        if (!value) return "—";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return String(value);
+        return new Intl.DateTimeFormat("ru-RU", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", timeZone: "Asia/Novosibirsk",
+        }).format(date);
+      }
+
+      function normalizeOrder(item) {
+        const value = item && item.value ? item.value : item;
+        return {
+          id: item && item.id || "",
+          createdAt: (value && value.clientTime) || (item && item.createdAt) || "",
+          name: (value && value.name) || "Без имени",
+          contact: (value && value.contact) || "—",
+          type: (value && value.type) || "—",
+          budget: (value && value.budget) || "",
+          deadline: (value && value.deadline) || "",
+          brief: (value && value.brief) || "",
+          source: (value && value.source) || "site",
+        };
+      }
+
+      function matches(order, needle) {
+        if (!needle) return true;
+        return [order.name, order.contact, order.type, order.budget, order.deadline, order.brief]
+          .join(" ").toLowerCase().includes(needle);
+      }
+
+      function render() {
+        const orders = (payload.orders || []).map(normalizeOrder);
+        const visible = orders.filter((order) => matches(order, query));
+        ordersHost.replaceChildren();
+
+        if (!visible.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-orders";
+          const title = document.createElement("strong");
+          title.textContent = orders.length ? "Ничего не найдено." : "Заявок пока нет.";
+          const text = document.createElement("span");
+          text.textContent = orders.length
+            ? "Попробуйте другой запрос."
+            : "Отправьте тестовую заявку через форму — она появится здесь после синхронизации.";
+          empty.append(title, text);
+          ordersHost.append(empty);
+        } else {
+          visible.forEach((order) => ordersHost.append(renderCard(order)));
+        }
+
+        document.getElementById("stat-total").textContent = String(orders.length);
+        const today = new Date().toLocaleDateString("ru-RU", { timeZone: "Asia/Novosibirsk" });
+        document.getElementById("stat-today").textContent = String(
+          orders.filter((order) => order.createdAt && new Date(order.createdAt).toLocaleDateString("ru-RU", { timeZone: "Asia/Novosibirsk" }) === today).length
+        );
+        document.getElementById("stat-budget").textContent = String(
+          orders.filter((order) => order.budget && order.budget.trim()).length
+        );
+        document.getElementById("stat-last").textContent = orders.length ? formatDate(orders[0].createdAt) : "—";
+        updated.textContent = payload.updatedAt ? "Обновлено: " + formatDate(payload.updatedAt) : "Обновлено: —";
+
+        if (payload.manageUrl) {
+          manageLink.href = payload.manageUrl;
+          manageLink.hidden = false;
+        } else {
+          manageLink.hidden = true;
+        }
+      }
+
+      function renderCard(order) {
+        const card = document.createElement("article");
+        card.className = "order-card";
+
+        const head = document.createElement("div");
+        head.className = "order-head";
+        const name = document.createElement("strong");
+        name.className = "order-name";
+        name.textContent = order.name;
+        const date = document.createElement("span");
+        date.className = "order-date";
+        date.textContent = formatDate(order.createdAt);
+        head.append(name, date);
+
+        const content = document.createElement("div");
+        content.className = "order-content";
+
+        const contactRow = document.createElement("div");
+        contactRow.className = "order-row";
+        const contactLabel = document.createElement("span");
+        contactLabel.textContent = "Контакт:";
+        const contactValue = document.createElement("b");
+        contactValue.className = "order-contact";
+        contactValue.textContent = order.contact;
+        contactRow.append(contactLabel, contactValue);
+
+        const typeRow = document.createElement("div");
+        typeRow.className = "order-row";
+        typeRow.append(labelText("Формат:"), valueText(order.type));
+        if (order.budget) typeRow.append(labelText("Бюджет:"), valueText(order.budget));
+        if (order.deadline) typeRow.append(labelText("Срок:"), valueText(order.deadline));
+
+        content.append(contactRow, typeRow);
+
+        if (order.brief) {
+          const brief = document.createElement("p");
+          brief.className = "order-brief";
+          brief.textContent = order.brief;
+          content.append(brief);
+        }
+
+        card.append(head, content);
+        return card;
+      }
+
+      function labelText(text) {
+        const span = document.createElement("span");
+        span.textContent = text;
+        return span;
+      }
+
+      function valueText(text) {
+        const b = document.createElement("b");
+        b.textContent = text;
+        return b;
+      }
+
+      async function load(password) {
+        clearError();
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = "Проверяю…";
+        try {
+          const response = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+          if (!response.ok) throw new Error("Файл заявок ещё не создан. Подождите первую синхронизацию.");
+          const encrypted = await response.json();
+          payload = await decryptPayload(encrypted, password);
+          if (!payload || !Array.isArray(payload.orders)) throw new Error("Файл заявок повреждён.");
+          gate.hidden = true;
+          dashboard.hidden = false;
+          render();
+          passInput.value = "";
+        } catch (error) {
+          showError(error && error.message ? error.message : "Не удалось открыть заявки.");
+          unlockBtn.disabled = false;
+          unlockBtn.textContent = "Открыть заявки →";
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const password = passInput.value;
+        if (!password) {
+          showError("Введите пароль.");
+          passInput.focus();
+          return;
+        }
+        load(password);
+      });
+
+      searchInput.addEventListener("input", () => {
+        query = searchInput.value.trim().toLowerCase();
+        if (payload) render();
+      });
+
+      document.getElementById("refresh").addEventListener("click", () => {
+        if (!payload) return;
+        const password = prompt("Введите пароль ещё раз, чтобы обновить заявки:");
+        if (password) load(password);
+      });
+
+      document.getElementById("lock").addEventListener("click", () => {
+        payload = null;
+        dashboard.hidden = true;
+        gate.hidden = false;
+        passInput.value = "";
+        searchInput.value = "";
+        clearError();
+      });
+
+      document.getElementById("export").addEventListener("click", () => {
+        if (!payload) return;
+        const orders = (payload.orders || []).map(normalizeOrder);
+        const header = ["Дата", "Имя", "Контакт", "Формат", "Бюджет", "Срок", "Задача"];
+        const rows = orders.map((order) => [
+          formatDate(order.createdAt), order.name, order.contact, order.type,
+          order.budget, order.deadline, order.brief,
+        ]);
+        const csv = "\uFEFF" + [header, ...rows]
+          .map((row) => row.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(";"))
+          .join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "xxzraus-orders.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        toast("CSV скачан");
+      });
+    })();
+  </script>
+</body>
+</html>

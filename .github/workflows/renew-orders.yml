@@ -1,0 +1,43 @@
+name: Renew order page
+
+on:
+  schedule:
+    - cron: "0 3 1,21 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orders-renew
+  cancel-in-progress: false
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Recreate BrewPage page and migrate orders
+        env:
+          BP_OWNER_TOKEN: ${{ secrets.BP_OWNER_TOKEN }}
+          ADMIN_PASSPHRASE: ${{ secrets.ADMIN_PASSPHRASE }}
+        run: node scripts/renew-orders.mjs
+
+      - name: Commit new page config and encrypted snapshot
+        run: |
+          git config user.name "xxzraus Studio"
+          git config user.email "actions@users.noreply.github.com"
+          git add orders-config.json orders-encrypted.json
+          if git diff --cached --quiet; then
+            echo "Nothing to renew."
+          else
+            git commit -m "Renew order page"
+            git push
+          fi
