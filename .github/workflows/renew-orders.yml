@@ -1,4 +1,4 @@
-name: Renew order page
+﻿name: Renew order page
 
 on:
   schedule:
@@ -41,3 +41,4 @@ jobs:
             git commit -m "Renew order page"
             git push
           fi
+

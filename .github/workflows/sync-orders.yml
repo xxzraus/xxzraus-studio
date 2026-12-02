@@ -1,4 +1,4 @@
-name: Sync orders
+﻿name: Sync orders
 
 on:
   schedule:
@@ -41,3 +41,4 @@ jobs:
             git commit -m "Sync orders"
             git push
           fi
+
