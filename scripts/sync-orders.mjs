@@ -5,6 +5,7 @@ import {
   writeJson,
   encryptData,
   decryptData,
+  loadCredential,
   fetchOrders,
   normalizeOrders,
 } from "./lib.mjs";
@@ -14,8 +15,10 @@ if (!config || !config.namespace || !config.id) {
   throw new Error("orders-config.json is missing namespace/id");
 }
 
-const token = need("BP_OWNER_TOKEN");
 const passphrase = need("ADMIN_PASSPHRASE");
+const credential = loadCredential(passphrase, process.env.BP_OWNER_TOKEN || "");
+if (!credential.ownerToken) throw new Error("Missing BrewPage owner credential");
+const token = credential.ownerToken;
 const items = await fetchOrders(config, token);
 
 let previous = { manageUrl: "", updatedAt: "" };
