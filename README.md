@@ -177,14 +177,25 @@ Select-String -Path *.html,assets\js\*.js -Pattern "getmoneyfuckfame0"
 
 В GitHub → Settings → Secrets and variables → Actions должны быть два секрета:
 
-- `BP_OWNER_TOKEN` — токен владельца страницы BrewPage;
+- `BP_OWNER_TOKEN` — стартовый токен владельца страницы BrewPage (резервный вариант);
 - `ADMIN_PASSPHRASE` — пароль для админки и шифрования заявок.
+
+Текущий owner-токен BrewPage хранится в зашифрованном `orders-credential.json` и обновляется
+workflow `Renew order page` автоматически. Этот файл нельзя удалять: без него синхронизация
+заявок не сможет прочитать страницу.
 
 Пароль администратора хранится только у владельца. Если он потерян, заявки в зашифрованном файле восстановить нельзя; страницу заявок всё ещё можно открыть через ссылку управления BrewPage (она показывается в админке после разблокировки).
 
 ### Ручной запуск
 
 GitHub → **Actions** → `Sync orders` или `Renew order page` → **Run workflow**.
+
+### Если GitHub присылает ошибку
+
+`Sync orders` с ошибкой `404 Publication is unavailable` означает, что BrewPage больше не
+принимает сохранённый owner-токен для страницы заявок. Обычно помогает ручной запуск
+`Renew order page`: он создаёт свежую страницу, переносит заявки и сохраняет новый токен в
+`orders-credential.json`. После этого запусти `Sync orders`.
 
 ### Важно
 

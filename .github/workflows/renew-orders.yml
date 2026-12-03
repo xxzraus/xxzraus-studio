@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "xxzraus Studio"
           git config user.email "actions@users.noreply.github.com"
-          git add orders-config.json orders-encrypted.json
+          git add orders-config.json orders-encrypted.json orders-credential.json
           if git diff --cached --quiet; then
             echo "Nothing to renew."
           else

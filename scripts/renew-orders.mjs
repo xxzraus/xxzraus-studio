@@ -4,6 +4,7 @@ import {
   readJson,
   writeJson,
   encryptData,
+  loadCredential,
   fetchOrders,
   normalizeOrders,
   createPage,
@@ -16,8 +17,10 @@ if (!config || !config.namespace || !config.id) {
   throw new Error("orders-config.json is missing namespace/id");
 }
 
-const token = need("BP_OWNER_TOKEN");
 const passphrase = need("ADMIN_PASSPHRASE");
+const credential = loadCredential(passphrase, process.env.BP_OWNER_TOKEN || "");
+if (!credential.ownerToken) throw new Error("Missing BrewPage owner credential");
+const token = credential.ownerToken;
 const html = fs.readFileSync("order-page.html", "utf8");
 const oldOrders = await fetchOrders(config, token);
 const marker = new Date().toISOString();
@@ -49,6 +52,10 @@ writeJson("orders-config.json", {
   updatedAt: marker,
 });
 writeJson("orders-encrypted.json", encryptData(payload, passphrase));
+writeJson(
+  "orders-credential.json",
+  encryptData({ ownerToken: created.ownerToken || token, manageUrl: created.manageUrl || "" }, passphrase)
+);
 
 console.log(
   JSON.stringify({

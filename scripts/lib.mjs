@@ -10,6 +10,18 @@ export function need(name) {
   return value;
 }
 
+export function loadCredential(passphrase, fallbackToken = "") {
+  if (fs.existsSync("orders-credential.json")) {
+    try {
+      const credential = decryptData(readJson("orders-credential.json"), passphrase);
+      if (credential && credential.ownerToken) return credential;
+    } catch {
+      /* fall back to the GitHub secret */
+    }
+  }
+  return { ownerToken: fallbackToken, manageUrl: "" };
+}
+
 export function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf8"));
