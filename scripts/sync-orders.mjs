@@ -28,7 +28,15 @@ if (fs.existsSync("orders-encrypted.json")) {
   try {
     previous = await decryptData(stored, passphrase);
   } catch {
-    /* the file will be replaced with a fresh encrypted payload */
+    // Fail closed: если файл есть, но не расшифровывается, значит секрет
+    // ADMIN_PASSPHRASE не совпадает с паролем файлов. Перезаписывать нельзя —
+    // иначе заявки молча перешифруются «чужим» ключом.
+    throw new Error(
+      "Не удалось расшифровать orders-encrypted.json: секрет ADMIN_PASSPHRASE " +
+        "не совпадает с паролем, которым зашифрованы файлы. Синхронизация " +
+        "остановлена, данные не тронуты. Обновите секрет в GitHub или " +
+        "перешифруйте файлы через scripts/migrate-kdf.mjs."
+    );
   }
 }
 
