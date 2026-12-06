@@ -1,5 +1,21 @@
-import crypto from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { webcrypto } from "node:crypto";
+
+// Node старше 19 не имеет globalThis.crypto — подстрахуемся.
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+
+// Шифрование живёт в одном файле с админкой: тот же код проверяют тесты
+// и выполняет GitHub Actions, поэтому формат не может разъехаться.
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+vm.runInThisContext(
+  fs.readFileSync(path.join(HERE, "..", "assets", "js", "orders-crypto.js"), "utf8"),
+  { filename: "orders-crypto.js" }
+);
+const OrdersCrypto = globalThis.OrdersCrypto;
+if (!OrdersCrypto) throw new Error("Не удалось загрузить assets/js/orders-crypto.js");
 
 export const BP = "https://brewpage.app";
 export const STATE = { collections: { orders: {} } };
@@ -10,10 +26,10 @@ export function need(name) {
   return value;
 }
 
-export function loadCredential(passphrase, fallbackToken = "") {
+export async function loadCredential(passphrase, fallbackToken = "") {
   if (fs.existsSync("orders-credential.json")) {
     try {
-      const credential = decryptData(readJson("orders-credential.json"), passphrase);
+      const credential = await decryptData(readJson("orders-credential.json"), passphrase);
       if (credential && credential.ownerToken) return credential;
     } catch {
       /* fall back to the GitHub secret */
@@ -35,31 +51,11 @@ export function writeJson(file, value) {
 }
 
 export function encryptData(value, passphrase) {
-  const key = crypto.createHash("sha256").update(passphrase, "utf8").digest();
-  const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
-  const encrypted = Buffer.concat([
-    cipher.update(JSON.stringify(value), "utf8"),
-    cipher.final(),
-  ]);
-  return {
-    v: 1,
-    iv: iv.toString("base64"),
-    tag: cipher.getAuthTag().toString("base64"),
-    data: encrypted.toString("base64"),
-  };
+  return OrdersCrypto.encrypt(value, passphrase);
 }
 
 export function decryptData(payload, passphrase) {
-  const key = crypto.createHash("sha256").update(passphrase, "utf8").digest();
-  const decipher = crypto.createDecipheriv("aes-256-gcm", key, Buffer.from(payload.iv, "base64"));
-  decipher.setAuthTag(Buffer.from(payload.tag, "base64"));
-  return JSON.parse(
-    Buffer.concat([
-      decipher.update(Buffer.from(payload.data, "base64")),
-      decipher.final(),
-    ]).toString("utf8")
-  );
+  return OrdersCrypto.decrypt(payload, passphrase);
 }
 
 async function bpFetch(url, options = {}) {

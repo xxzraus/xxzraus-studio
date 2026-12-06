@@ -18,7 +18,7 @@ if (!config || !config.namespace || !config.id) {
 }
 
 const passphrase = need("ADMIN_PASSPHRASE");
-const credential = loadCredential(passphrase, process.env.BP_OWNER_TOKEN || "");
+const credential = await loadCredential(passphrase, process.env.BP_OWNER_TOKEN || "");
 if (!credential.ownerToken) throw new Error("Missing BrewPage owner credential");
 const token = credential.ownerToken;
 const html = fs.readFileSync("order-page.html", "utf8");
@@ -51,10 +51,10 @@ writeJson("orders-config.json", {
   link: created.link,
   updatedAt: marker,
 });
-writeJson("orders-encrypted.json", encryptData(payload, passphrase));
+writeJson("orders-encrypted.json", await encryptData(payload, passphrase));
 writeJson(
   "orders-credential.json",
-  encryptData({ ownerToken: created.ownerToken || token, manageUrl: created.manageUrl || "" }, passphrase)
+  await encryptData({ ownerToken: created.ownerToken || token, manageUrl: created.manageUrl || "" }, passphrase)
 );
 
 console.log(

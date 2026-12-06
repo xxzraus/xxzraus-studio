@@ -132,6 +132,7 @@
 
   <div class="admin-toast" id="toast" role="status"></div>
 
+  <script src="assets/js/orders-crypto.js"></script>
   <script>
     (function () {
       "use strict";
@@ -151,13 +152,6 @@
       let payload = null;
       let query = "";
 
-      const b64 = (value) => {
-        const binary = atob(value);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        return bytes;
-      };
-
       const showError = (message) => {
         errorBox.textContent = message;
         errorBox.classList.add("is-visible");
@@ -176,19 +170,10 @@
       };
 
       async function decryptPayload(encrypted, password) {
-        if (!window.crypto || !crypto.subtle) {
-          throw new Error("Браузер не поддерживает Web Crypto. Откройте в Chrome или Edge.");
+        if (!window.OrdersCrypto) {
+          throw new Error("Не загрузился модуль шифрования (assets/js/orders-crypto.js).");
         }
-        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
-        const key = await crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["decrypt"]);
-        const iv = b64(encrypted.iv);
-        const tag = b64(encrypted.tag);
-        const data = b64(encrypted.data);
-        const combined = new Uint8Array(data.length + tag.length);
-        combined.set(data, 0);
-        combined.set(tag, data.length);
-        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv, tagLength: 128 }, key, combined);
-        return JSON.parse(new TextDecoder().decode(plain));
+        return OrdersCrypto.decrypt(encrypted, password);
       }
 
       function formatDate(value) {
